@@ -9,8 +9,10 @@ def cd(path):
     """
     cwd = os.getcwd()
     os.chdir(path)
-    yield
-    os.chdir(cwd)
+    try:
+        yield
+    finally:
+        os.chdir(cwd)
 
 
 def is_super_path(path1, path2):

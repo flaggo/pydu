@@ -12,6 +12,14 @@ def test_cd(tmpdir):
     assert os.getcwd() == cwd
 
 
+def test_cd_restores_path_after_error(tmpdir):
+    cwd = os.getcwd()
+    with pytest.raises(ValueError):
+        with cd(str(tmpdir)):
+            raise ValueError
+    assert os.getcwd() == cwd
+
+
 class TestIsSupoerPath:
     def test_is_super_path_general(self):
         assert is_super_path('/aa/bb/cc', '/aa/bb/cc')
