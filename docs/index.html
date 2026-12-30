@@ -34,6 +34,32 @@
         },
         plugins: [
           function (hook, vm) {
+            if (location.origin !== 'https://flaggo.github.io' ||
+                !location.pathname.startsWith('/pydu/')) return
+
+            var measurementId = 'G-7F42PC2RJE'
+            window.dataLayer = window.dataLayer || []
+            function gtag() { window.dataLayer.push(arguments) }
+            gtag('js', new Date())
+            gtag('config', measurementId, { send_page_view: false })
+            var script = document.createElement('script')
+            script.async = true
+            script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId
+            document.head.appendChild(script)
+
+            // GA4 ignores fragments, so map Docsify routes to distinct page paths.
+            var lastPath
+            hook.doneEach(function () {
+              var path = vm.route.path
+              if (path === lastPath) return
+              lastPath = path
+              gtag('event', 'page_view', {
+                page_location: location.origin + '/pydu' + path,
+                page_title: document.title
+              })
+            })
+          },
+          function (hook, vm) {
             hook.beforeEach(function (html) {
               var url = 'https://github.com/flaggo/pydu/blob/master/docs/' + vm.route.file
               var editHtml = '[:memo: Edit Document](' + url + ')\n'
